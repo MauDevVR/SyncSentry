@@ -80,7 +80,6 @@ jobs:
           PKG_VERSION: ${{ steps.meta.outputs.pkg_version }}
           TAG_NAME: ${{ steps.meta.outputs.tag_name }}
           ZIP_NAME: ${{ steps.meta.outputs.zip_name }}
-          ZIP_SHA256: ${{ steps.meta.outputs.zip_sha256 }}
         run: |
           python3 - <<'PY'
           import hashlib
@@ -98,7 +97,9 @@ jobs:
           pkg_version = os.environ["PKG_VERSION"]
           tag_name = os.environ["TAG_NAME"]
           zip_name = os.environ["ZIP_NAME"]
-          zip_sha256 = os.environ["ZIP_SHA256"]
+          with open(zip_name, "rb") as zf:
+              zip_sha256 = hashlib.sha256(zf.read()).hexdigest()
+          assert len(zip_sha256) == 64, f"Expected 64-char SHA256, got: {zip_sha256!r}"
           gh_token = os.environ.get("GH_TOKEN", "")
           pages_base = f"https://{owner.lower()}.github.io/{repo_name}"
           index_url = f"{pages_base}/index.json"
@@ -170,6 +171,7 @@ jobs:
           with open(index_path, "r", encoding="utf-8") as f:
               parsed = json.load(f)
           assert pkg_version in parsed["packages"][pkg_name]["versions"], "Current version missing in generated index.json"
+          assert len(parsed["packages"][pkg_name]["versions"][pkg_version].get("zipSHA256", "")) == 64, "Missing or invalid zipSHA256 in generated index.json"
 
           vcc_url = "vcc://vpm/addRepo?url=" + urllib.parse.quote(index_url, safe="")
           html_content = f"""<!DOCTYPE html>
