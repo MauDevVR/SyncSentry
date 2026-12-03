@@ -1,0 +1,17 @@
+using UdonSharp;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class FallbackStubSync : UdonSharpBehaviour
+{
+    [UdonSynced] private int _counter;
+
+    public override void Interact()
+    {
+        if (!Networking.IsOwner(gameObject))
+            Networking.SetOwner(Networking.LocalPlayer, gameObject);
+
+        _counter += 1;
+        RequestSerialization();
+    }
+}

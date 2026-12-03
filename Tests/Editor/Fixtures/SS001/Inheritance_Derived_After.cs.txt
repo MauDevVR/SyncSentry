@@ -1,0 +1,14 @@
+using VRC.SDKBase;
+
+public class DerivedOwnerCounter : BaseOwnerBehaviour
+{
+    public void Bump()
+    {
+        if (!Networking.IsOwner(gameObject))
+        {
+            Networking.SetOwner(Networking.LocalPlayer, gameObject);
+        }
+        _baseCounter++;
+        RequestSerialization();
+    }
+}

@@ -1,0 +1,12 @@
+using UdonSharp;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class BaseNetHelperBehaviour : UdonSharpBehaviour
+{
+    [UdonSynced] protected int _value;
+
+    protected void PushSync()
+    {
+        RequestSerialization();
+    }
+}

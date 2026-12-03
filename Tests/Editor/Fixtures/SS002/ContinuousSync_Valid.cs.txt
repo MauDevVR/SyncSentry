@@ -1,0 +1,12 @@
+using UdonSharp;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Continuous)]
+public class ContinuousSyncValid : UdonSharpBehaviour
+{
+    [UdonSynced] private float _progress;
+
+    public void Advance(float delta)
+    {
+        _progress += delta;
+    }
+}

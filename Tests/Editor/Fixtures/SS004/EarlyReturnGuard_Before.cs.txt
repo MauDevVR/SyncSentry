@@ -1,0 +1,20 @@
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class EarlyReturnUpdate : UdonSharpBehaviour
+{
+    [UdonSynced] private int _ticks;
+
+    private void Update()
+    {
+        if (!Networking.IsOwner(gameObject))
+        {
+            return;
+        }
+
+        _ticks++;
+        RequestSerialization();
+    }
+}

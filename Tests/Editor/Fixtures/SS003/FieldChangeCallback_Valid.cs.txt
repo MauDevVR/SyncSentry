@@ -1,0 +1,21 @@
+using UdonSharp;
+using UnityEngine;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class FieldChangeCallbackValid : UdonSharpBehaviour
+{
+    public GameObject obj;
+
+    [UdonSynced, FieldChangeCallback(nameof(IsActive))]
+    private bool _isActive;
+
+    public bool IsActive
+    {
+        get => _isActive;
+        set
+        {
+            _isActive = value;
+            obj.SetActive(value);
+        }
+    }
+}

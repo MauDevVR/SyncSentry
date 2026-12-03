@@ -1,0 +1,15 @@
+using UdonSharp;
+using UnityEngine;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class UpdateSpamSync : UdonSharpBehaviour
+{
+    [UdonSynced] private float _x;
+
+    private void Update()
+    {
+        // Always sends every frame
+        _x = transform.position.x;
+        RequestSerialization();
+    }
+}

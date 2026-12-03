@@ -1,0 +1,12 @@
+using UdonSharp;
+
+public class DerivedDeserBehaviour : BaseDeserBehaviour
+{
+    [UdonSynced] private bool _flag;
+
+    public void ToggleFlag()
+    {
+        _flag = !_flag;
+        RequestSerialization();
+    }
+}

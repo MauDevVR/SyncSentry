@@ -1,0 +1,7 @@
+using UdonSharp;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class BaseOwnerBehaviour : UdonSharpBehaviour
+{
+    [UdonSynced] protected int _baseCounter;
+}

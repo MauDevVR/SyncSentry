@@ -1,0 +1,16 @@
+using UnityEngine;
+
+public class DerivedNetUpdate : BaseNetHelperBehaviour
+{
+    private const float SyncSentryMinInterval = 0.2f;
+    private float _syncSentryNextSendTime;
+    private void Update()
+    {
+        _value++;
+        if (Time.time >= _syncSentryNextSendTime)
+        {
+            _syncSentryNextSendTime = Time.time + SyncSentryMinInterval;
+            PushSync();
+        }
+    }
+}

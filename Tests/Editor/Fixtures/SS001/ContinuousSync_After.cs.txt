@@ -1,0 +1,17 @@
+using UdonSharp;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Continuous)]
+public class ContinuousOwner : UdonSharpBehaviour
+{
+    [UdonSynced] private float _progress;
+
+    public void AddProgress(float delta)
+    {
+        if (!Networking.IsOwner(gameObject))
+        {
+            Networking.SetOwner(Networking.LocalPlayer, gameObject);
+        }
+        _progress += delta;
+    }
+}

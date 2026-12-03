@@ -1,0 +1,38 @@
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class PartialDeserSync : UdonSharpBehaviour
+{
+    public GameObject labelA;
+    public GameObject labelB;
+    [UdonSynced] private bool _a;
+    [UdonSynced] private bool _b;
+
+    public void SetBoth(bool a, bool b)
+    {
+        if (!Networking.IsOwner(gameObject))
+            Networking.SetOwner(Networking.LocalPlayer, gameObject);
+
+        _a = a;
+        _b = b;
+        labelA.SetActive(_a);
+        labelB.SetActive(_b);
+        RequestSerialization();
+    }
+
+    public override void OnDeserialization()
+    {
+        if (Networking.IsOwner(gameObject))
+            return;
+
+        labelA.SetActive(_a);
+        ApplySyncedState();
+    }
+
+    private void ApplySyncedState()
+    {
+        labelB.SetActive(_b);
+    }
+}

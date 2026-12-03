@@ -1,0 +1,19 @@
+using UdonSharp;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class BracelessIfEarlyReturn : UdonSharpBehaviour
+{
+    [UdonSynced] private int _score;
+
+    public void AddScore(int delta, bool quickExit)
+    {
+        _score += delta;
+        if (quickExit)
+        {
+            RequestSerialization();
+            return;
+        }
+
+        RequestSerialization();
+    }
+}

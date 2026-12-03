@@ -1,0 +1,21 @@
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class DoorVisualSync : UdonSharpBehaviour
+{
+    public GameObject doorObject;
+    [UdonSynced] private bool _isOpen;
+
+    public override void Interact()
+    {
+        if (!Networking.IsOwner(gameObject))
+            Networking.SetOwner(Networking.LocalPlayer, gameObject);
+
+        // Toggle door state and visuals
+        _isOpen = !_isOpen;
+        doorObject.SetActive(_isOpen);
+        RequestSerialization();
+    }
+}

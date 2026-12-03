@@ -1,0 +1,13 @@
+using UdonSharp;
+using VRC.Udon.Common.Interfaces;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Continuous)]
+public class LateUpdateRpcSpam : UdonSharpBehaviour
+{
+    private void LateUpdate()
+    {
+        SendCustomNetworkEvent(NetworkEventTarget.All, "Ping");
+    }
+
+    public void Ping() { }
+}

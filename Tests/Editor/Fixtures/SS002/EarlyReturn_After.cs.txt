@@ -1,0 +1,29 @@
+using UdonSharp;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class EarlyReturnExample : UdonSharpBehaviour
+{
+    [UdonSynced] private int _state;
+
+    public void SetState(int next, bool skipAudio)
+    {
+        if (!Networking.IsOwner(gameObject))
+        {
+            return;
+        }
+
+        _state = next;
+        if (skipAudio)
+        {
+            // Return early after mutation
+            RequestSerialization();
+            return;
+        }
+
+        PlayClick();
+        RequestSerialization();
+    }
+
+    private void PlayClick() { }
+}

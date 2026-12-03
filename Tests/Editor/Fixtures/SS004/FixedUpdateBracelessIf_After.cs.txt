@@ -1,0 +1,23 @@
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class FixedUpdateBraceless : UdonSharpBehaviour
+{
+    [UdonSynced] private int _ticks;
+    private const float SyncSentryMinInterval = 0.2f;
+    private float _syncSentryNextSendTime;
+
+    private void FixedUpdate()
+    {
+        if (Networking.IsOwner(gameObject))
+        {
+            if (Time.time >= _syncSentryNextSendTime)
+            {
+                _syncSentryNextSendTime = Time.time + SyncSentryMinInterval;
+                RequestSerialization();
+            }
+        }
+    }
+}

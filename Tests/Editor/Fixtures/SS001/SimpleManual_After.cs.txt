@@ -1,0 +1,19 @@
+using UdonSharp;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class SimpleOwnerButton : UdonSharpBehaviour
+{
+    [UdonSynced] private bool _isPressed;
+
+    public override void Interact()
+    {
+        // Toggle synced state
+        if (!Networking.IsOwner(gameObject))
+        {
+            Networking.SetOwner(Networking.LocalPlayer, gameObject);
+        }
+        _isPressed = !_isPressed;
+        RequestSerialization();
+    }
+}

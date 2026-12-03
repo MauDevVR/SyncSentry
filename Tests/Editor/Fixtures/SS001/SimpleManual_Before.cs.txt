@@ -1,0 +1,14 @@
+using UdonSharp;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class SimpleOwnerButton : UdonSharpBehaviour
+{
+    [UdonSynced] private bool _isPressed;
+
+    public override void Interact()
+    {
+        // Toggle synced state
+        _isPressed = !_isPressed;
+        RequestSerialization();
+    }
+}

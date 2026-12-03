@@ -1,0 +1,8 @@
+public class DerivedOwnerCounter : BaseOwnerBehaviour
+{
+    public void Bump()
+    {
+        _baseCounter++;
+        RequestSerialization();
+    }
+}

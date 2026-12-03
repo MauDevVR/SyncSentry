@@ -1,0 +1,16 @@
+using UdonSharp;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class BracelessIfToggle : UdonSharpBehaviour
+{
+    [UdonSynced] private bool _isOn;
+
+    public void ToggleIf(bool allowed)
+    {
+        if (allowed)
+        {
+            _isOn = !_isOn;
+            RequestSerialization();
+        }
+    }
+}

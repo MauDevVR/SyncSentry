@@ -1,0 +1,35 @@
+using UdonSharp;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class ValidOwned : UdonSharpBehaviour
+{
+    [UdonSynced] private int _value;
+
+    public override void Interact()
+    {
+        if (!Networking.IsOwner(gameObject))
+            Networking.SetOwner(Networking.LocalPlayer, gameObject);
+
+        _value += 1;
+        RequestSerialization();
+    }
+
+    public void MasterOnlySet(int v)
+    {
+        if (!Networking.IsMaster)
+            return;
+        else if (!Networking.IsOwner(gameObject))
+            Networking.SetOwner(Networking.LocalPlayer, gameObject);
+
+        _value = v;
+        RequestSerialization();
+    }
+
+    public void OwnerOnlySet(int v)
+    {
+        if (!Networking.IsOwner(gameObject)) return;
+        _value = v;
+        RequestSerialization();
+    }
+}

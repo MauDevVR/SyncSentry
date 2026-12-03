@@ -1,0 +1,20 @@
+using UdonSharp;
+using VRC.Udon.Common.Interfaces;
+using UnityEngine;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Continuous)]
+public class LateUpdateRpcSpam : UdonSharpBehaviour
+{
+    private const float SyncSentryMinInterval = 0.2f;
+    private float _syncSentryNextSendTime;
+    private void LateUpdate()
+    {
+        if (Time.time >= _syncSentryNextSendTime)
+        {
+            _syncSentryNextSendTime = Time.time + SyncSentryMinInterval;
+            SendCustomNetworkEvent(NetworkEventTarget.All, "Ping");
+        }
+    }
+
+    public void Ping() { }
+}

@@ -1,0 +1,21 @@
+using UdonSharp;
+using UnityEngine;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class UpdateSpamSync : UdonSharpBehaviour
+{
+    [UdonSynced] private float _x;
+    private const float SyncSentryMinInterval = 0.2f;
+    private float _syncSentryNextSendTime;
+
+    private void Update()
+    {
+        // Always sends every frame
+        _x = transform.position.x;
+        if (Time.time >= _syncSentryNextSendTime)
+        {
+            _syncSentryNextSendTime = Time.time + SyncSentryMinInterval;
+            RequestSerialization();
+        }
+    }
+}

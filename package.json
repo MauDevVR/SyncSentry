@@ -1,0 +1,35 @@
+{
+  "name": "dev.maudevvr.syncsentry",
+  "displayName": "SyncSentry",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "Detects, explains, and safely auto-fixes VRChat UdonSharp networking & sync bugs using Roslyn syntax analysis, plus runtime monitor and synced templates.",
+  "license": "MIT",
+  "author": {
+    "name": "MauDevVR",
+    "url": "https://github.com/MauDevVR"
+  },
+  "url": "https://github.com/MauDevVR/SyncSentry",
+  "documentationUrl": "https://github.com/MauDevVR/SyncSentry#readme",
+  "changelogUrl": "https://github.com/MauDevVR/SyncSentry/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/MauDevVR/SyncSentry/blob/main/LICENSE",
+  "vpmDependencies": {
+    "com.vrchat.worlds": ">=3.7.0"
+  },
+  "samples": [
+    {
+      "displayName": "Example World",
+      "description": "Demo scene with SyncSentryMonitor, all 4 synced templates wired together, and broken demo scripts to practice SS001-SS004 auto-fixes.",
+      "path": "Samples~/ExampleWorld"
+    }
+  ],
+  "keywords": [
+    "vrchat",
+    "udon",
+    "udonsharp",
+    "networking",
+    "sync",
+    "roslyn",
+    "vpm"
+  ]
+}

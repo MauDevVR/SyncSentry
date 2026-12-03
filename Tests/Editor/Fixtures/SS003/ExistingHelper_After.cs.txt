@@ -1,0 +1,30 @@
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class ExistingHelperSync : UdonSharpBehaviour
+{
+    public GameObject indicator;
+    [UdonSynced] private bool _enabled;
+
+    public override void Interact()
+    {
+        if (!Networking.IsOwner(gameObject))
+            Networking.SetOwner(Networking.LocalPlayer, gameObject);
+
+        _enabled = !_enabled;
+        UpdateDisplay();
+        RequestSerialization();
+    }
+
+    private void UpdateDisplay()
+    {
+        indicator.SetActive(_enabled);
+    }
+
+    public override void OnDeserialization()
+    {
+        UpdateDisplay();
+    }
+}

@@ -1,0 +1,13 @@
+using UdonSharp;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class ManualSyncValid : UdonSharpBehaviour
+{
+    [UdonSynced] private int _counter;
+
+    public void Bump()
+    {
+        _counter += 1;
+        RequestSerialization();
+    }
+}

@@ -1,0 +1,24 @@
+using UdonSharp;
+
+public class DerivedDeserBehaviour : BaseDeserBehaviour
+{
+    [UdonSynced] private bool _flag;
+
+    public void ToggleFlag()
+    {
+        _flag = !_flag;
+        RequestSerialization();
+    }
+
+    public override void OnDeserialization()
+    {
+        base.OnDeserialization();
+        ApplySyncedState();
+    }
+
+    private void ApplySyncedState()
+    {
+        // TODO (SyncSentry): Apply synced state (_flag) to visuals/UI.
+        if ((object)_flag == null) { }
+    }
+}

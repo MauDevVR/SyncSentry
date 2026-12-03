@@ -1,0 +1,8 @@
+public class DerivedSyncedBehaviour : BaseSyncedBehaviour
+{
+    public void Increment()
+    {
+        _baseValue++;
+        RequestSerialization();
+    }
+}

@@ -1,0 +1,12 @@
+using UdonSharp;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class BaseDeserBehaviour : UdonSharpBehaviour
+{
+    [UdonSynced] protected int _baseVal;
+
+    public override void OnDeserialization()
+    {
+        if ((object)_baseVal == null) { }
+    }
+}

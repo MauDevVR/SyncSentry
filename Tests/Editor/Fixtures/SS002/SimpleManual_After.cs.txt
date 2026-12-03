@@ -1,0 +1,15 @@
+using UdonSharp;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class SimpleManualCounter : UdonSharpBehaviour
+{
+    [UdonSynced] private int _count;
+
+    public override void Interact()
+    {
+        // Increment counter on interaction
+        _count += 1; // keep inline comment
+        RequestSerialization();
+    }
+}

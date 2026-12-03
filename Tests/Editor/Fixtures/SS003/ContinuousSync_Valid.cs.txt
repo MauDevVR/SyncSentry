@@ -1,0 +1,14 @@
+using UdonSharp;
+using UnityEngine;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Continuous)]
+public class ContinuousDeserValid : UdonSharpBehaviour
+{
+    public Transform target;
+    [UdonSynced] private Vector3 _syncedPos;
+
+    private void Update()
+    {
+        target.position = _syncedPos;
+    }
+}

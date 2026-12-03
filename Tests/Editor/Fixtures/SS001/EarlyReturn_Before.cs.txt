@@ -1,0 +1,19 @@
+using UdonSharp;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class EarlyReturnOwner : UdonSharpBehaviour
+{
+    [UdonSynced] private int _count;
+
+    public void AddIfAllowed(bool canUse)
+    {
+        if (!canUse)
+        {
+            return;
+        }
+
+        _count += 1;
+        RequestSerialization();
+    }
+}

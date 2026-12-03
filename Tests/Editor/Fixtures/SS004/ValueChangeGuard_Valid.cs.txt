@@ -1,0 +1,20 @@
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class ValueChangeGuardValid : UdonSharpBehaviour
+{
+    [UdonSynced] private int _score;
+    private int _lastSentScore;
+
+    private void Update()
+    {
+        if (!Networking.IsOwner(gameObject)) return;
+        if (_score != _lastSentScore)
+        {
+            _lastSentScore = _score;
+            RequestSerialization();
+        }
+    }
+}

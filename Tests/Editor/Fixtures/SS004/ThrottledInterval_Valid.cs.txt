@@ -1,0 +1,20 @@
+using UdonSharp;
+using UnityEngine;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class ThrottledIntervalValid : UdonSharpBehaviour
+{
+    [UdonSynced] private float _x;
+    private float _nextSyncTime;
+
+    private void Update()
+    {
+        if (!Networking.IsOwner(gameObject)) return;
+        if (Time.time < _nextSyncTime) return;
+
+        _nextSyncTime = Time.time + 0.25f;
+        _x = transform.position.x;
+        RequestSerialization();
+    }
+}

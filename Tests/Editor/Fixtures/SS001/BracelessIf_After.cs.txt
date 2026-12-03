@@ -1,0 +1,21 @@
+using UdonSharp;
+using VRC.SDKBase;
+
+[UdonBehaviourSyncMode(BehaviourSyncMode.Manual)]
+public class BracelessIfOwner : UdonSharpBehaviour
+{
+    [UdonSynced] private bool _active;
+
+    public void SetActive(bool allowed)
+    {
+        if (allowed)
+        {
+            if (!Networking.IsOwner(gameObject))
+            {
+                Networking.SetOwner(Networking.LocalPlayer, gameObject);
+            }
+            _active = !_active;
+        }
+        RequestSerialization();
+    }
+}
